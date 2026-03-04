@@ -1,0 +1,531 @@
+:root {
+  --bg-pink: #ec94a4;
+  --milk: #fff4f6;
+  --graphite: #2b2b2b;
+  --glass-bg: rgba(255, 244, 246, 0.2);
+  --glass-border: rgba(255, 244, 246, 0.6);
+  --danger: #ff4d6a;
+  --text-main: #fff4f6;
+  --tab-inactive: rgba(255, 244, 246, 0.7);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Montserrat Alternates", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg-pink);
+  color: var(--text-main);
+}
+
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #ffc4d0 0, #ec94a4 40%, #d76a83 100%);
+  position: relative;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 16px 16px 90px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  inset: 16px 16px 80px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(20px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.page-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.page-header {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-button {
+  position: relative;
+  border: none;
+  outline: none;
+  background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.03)
+    );
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  color: var(--milk);
+  font-weight: 800;
+  text-transform: none;
+  padding: 14px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+}
+
+.glass-button.primary span {
+  font-family: "Montserrat Alternates", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.glass-button:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.35);
+}
+
+.glass-button:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.glass-button.full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+.glass-input {
+  background: rgba(255, 244, 246, 0.16);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 244, 246, 0.7);
+  padding: 10px 14px;
+  color: var(--milk);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 244, 246, 0.7);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #ffffff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.logo-widget {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 24px;
+}
+
+.logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #fff4f6 0, #f8a1b4 40%, #ec94a4 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  margin-right: 14px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-family: "BlowBrush", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  color: var(--milk);
+}
+
+.logo-subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  color: var(--milk);
+}
+
+.blowbrush {
+  font-family: "BlowBrush", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.grid-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-gap: 14px;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.price-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 22px;
+}
+
+.price-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255, 244, 246, 0.2);
+  margin-right: 12px;
+  overflow: hidden;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.price-value {
+  margin: 4px 0 0;
+  font-weight: 900;
+}
+
+.calendar {
+  padding: 14px 12px 10px;
+  border-radius: 24px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-month {
+  font-weight: 700;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.calendar-nav button {
+  background: transparent;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 246, 0.7);
+  color: var(--milk);
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-day-name {
+  font-size: 11px;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.calendar-cell {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.calendar-cell.empty {
+  cursor: default;
+}
+
+.calendar-cell.available {
+  background: rgba(255, 244, 246, 0.12);
+  border-color: rgba(255, 244, 246, 0.65);
+}
+
+.calendar-cell.available:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-cell.selected {
+  background: linear-gradient(145deg, #fff4f6, #f8aac0);
+  color: #d45479;
+  font-weight: 800;
+}
+
+.calendar-cell.fully-booked {
+  background: rgba(255, 77, 106, 0.25);
+  border-color: rgba(255, 77, 106, 0.8);
+}
+
+.calendar-cell.disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-input {
+  width: 100%;
+  font-size: 14px;
+  color: var(--milk);
+  background: none;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record-item {
+  padding: 10px 12px;
+  border-radius: 20px;
+  background: rgba(255, 244, 246, 0.16);
+  border: 1px solid rgba(255, 244, 246, 0.7);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.record-meta {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.record-meta span {
+  display: block;
+}
+
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.record-actions button {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 246, 0.8);
+  background: rgba(255, 244, 246, 0.08);
+  color: var(--milk);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.record-actions button:hover {
+  background: rgba(255, 244, 246, 0.2);
+}
+
+.record-actions button.danger {
+  border-color: rgba(255, 77, 106, 0.9);
+  color: var(--danger);
+}
+
+.back-button {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 246, 0.7);
+  background: rgba(255, 244, 246, 0.12);
+  color: var(--milk);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  max-width: 480px;
+  border-radius: 24px 24px 0 0;
+  padding: 6px 12px 10px;
+  background: rgba(43, 43, 43, 0.92);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.tab-item {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--tab-inactive);
+  padding: 4px 4px 2px;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.16s ease;
+}
+
+.tab-item .tab-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tab-item .tab-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 246, 0.7);
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-item.is-active {
+  color: var(--milk);
+  transform: translateY(-2px);
+}
+
+.tab-item.is-active .tab-icon {
+  background: radial-gradient(circle at 30% 20%, #fff4f6 0, #f89db5 40%, #ec94a4 100%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.tab-icon-price::before,
+.tab-icon-record::before,
+.tab-icon-main::before,
+.tab-icon-portfolio::before,
+.tab-icon-me::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 246, 0.7);
+}
+
+.tab-icon-main::before {
+  inset: 3px;
+}
+
+.pulse {
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (max-width: 480px) {
+  #app {
+    border-radius: 0;
+  }
+}
+

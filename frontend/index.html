@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Beauty Salon MiniApp</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/blowbrush"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <main class="app-shell">
+        <!-- Main page -->
+        <section class="page page-main is-active" data-page="main">
+          <div class="page-inner">
+            <header class="page-header">
+              <div class="logo-widget glass">
+                <!-- You will add your logo image into /frontend/images and set src below -->
+                <div class="logo-circle pulse"></div>
+                <div class="logo-text">
+                  <span class="logo-title">Welcome</span>
+                  <span class="logo-subtitle">Beauty Salon</span>
+                </div>
+              </div>
+            </header>
+
+            <section class="page-content">
+              <div class="grid-buttons">
+                <button
+                  class="glass-button primary"
+                  data-nav="price"
+                  type="button"
+                >
+                  <span>Price</span>
+                </button>
+                <button
+                  class="glass-button primary"
+                  data-nav="portfolio"
+                  type="button"
+                >
+                  <span>Portfolio</span>
+                </button>
+                <button
+                  class="glass-button primary"
+                  data-nav="me"
+                  type="button"
+                >
+                  <span>My Record</span>
+                </button>
+                <button
+                  class="glass-button primary"
+                  data-nav="record-date"
+                  type="button"
+                >
+                  <span>Sign up</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Price page -->
+        <section class="page page-price" data-page="price">
+          <div class="page-inner">
+            <header class="page-header">
+              <h1 class="title blowbrush">Price list</h1>
+            </header>
+            <section class="page-content">
+              <div class="cards-list">
+                <article class="price-card glass">
+                  <div class="price-image">
+                    <!-- add your image as /frontend/images/french.jpg -->
+                  </div>
+                  <div class="price-info">
+                    <h2 class="price-name">French</h2>
+                    <p class="price-value">1000₽</p>
+                  </div>
+                </article>
+                <article class="price-card glass">
+                  <div class="price-image">
+                    <!-- add your image as /frontend/images/square.jpg -->
+                  </div>
+                  <div class="price-info">
+                    <h2 class="price-name">Square</h2>
+                    <p class="price-value">800₽</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Record flow: Date selection -->
+        <section class="page page-record" data-page="record-date">
+          <div class="page-inner">
+            <header class="page-header">
+              <button
+                class="back-button"
+                data-back="main"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h1 class="title blowbrush">Recording</h1>
+            </header>
+            <section class="page-content">
+              <div class="calendar glass" id="calendar"></div>
+              <p class="hint">
+                Only working days are available. Recording is open for 1 month
+                ahead.
+              </p>
+            </section>
+          </div>
+        </section>
+
+        <!-- Record flow: Time selection -->
+        <section class="page page-record-time" data-page="record-time">
+          <div class="page-inner">
+            <header class="page-header">
+              <button
+                class="back-button"
+                data-back="record-date"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h1 class="title blowbrush">Choose a time</h1>
+            </header>
+            <section class="page-content">
+              <div id="time-slots" class="grid-buttons"></div>
+              <p class="hint">
+                Red time intervals are already taken for the selected date.
+              </p>
+            </section>
+          </div>
+        </section>
+
+        <!-- Record flow: Data entry -->
+        <section class="page page-record-data" data-page="record-data">
+          <div class="page-inner">
+            <header class="page-header">
+              <button
+                class="back-button"
+                data-back="record-time"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h1 class="title blowbrush">Feedback</h1>
+            </header>
+            <section class="page-content">
+              <form id="record-form" class="record-form">
+                <label class="field">
+                  <span class="field-label">Name</span>
+                  <input
+                    class="field-input glass-input"
+                    type="text"
+                    name="name"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label">Phone (+79011111111)</span>
+                  <input
+                    class="field-input glass-input"
+                    type="tel"
+                    name="phone"
+                    placeholder="+79011111111"
+                    required
+                  />
+                </label>
+                <button
+                  class="glass-button primary full-width"
+                  type="submit"
+                >
+                  Confirm record
+                </button>
+                <p class="error-text" id="record-error"></p>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <!-- Portfolio page -->
+        <section class="page page-portfolio" data-page="portfolio">
+          <div class="page-inner">
+            <header class="page-header">
+              <h1 class="title blowbrush">Portfolio</h1>
+            </header>
+            <section class="page-content">
+              <!-- You can add your portfolio images here later -->
+            </section>
+          </div>
+        </section>
+
+        <!-- Me page -->
+        <section class="page page-me" data-page="me">
+          <div class="page-inner">
+            <header class="page-header">
+              <h1 class="title blowbrush">My records</h1>
+            </header>
+            <section class="page-content">
+              <div id="my-records" class="records-list"></div>
+              <p class="hint">
+                Records are linked to your phone number used during sign up.
+              </p>
+            </section>
+          </div>
+        </section>
+
+        <!-- Tab bar -->
+        <nav class="tabbar glass">
+          <button
+            class="tab-item"
+            data-nav="price"
+            type="button"
+          >
+            <span class="tab-icon tab-icon-price"></span>
+            <span class="tab-label">Price</span>
+          </button>
+          <button
+            class="tab-item"
+            data-nav="record-date"
+            type="button"
+          >
+            <span class="tab-icon tab-icon-record"></span>
+            <span class="tab-label">Rec'g</span>
+          </button>
+          <button
+            class="tab-item is-active"
+            data-nav="main"
+            type="button"
+          >
+            <span class="tab-icon tab-icon-main"></span>
+            <span class="tab-label">Main</span>
+          </button>
+          <button
+            class="tab-item"
+            data-nav="portfolio"
+            type="button"
+          >
+            <span class="tab-icon tab-icon-portfolio"></span>
+            <span class="tab-label">Portofolio</span>
+          </button>
+          <button
+            class="tab-item"
+            data-nav="me"
+            type="button"
+          >
+            <span class="tab-icon tab-icon-me"></span>
+            <span class="tab-label">Me</span>
+          </button>
+        </nav>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
